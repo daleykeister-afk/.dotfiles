@@ -59,6 +59,7 @@
       tuigreet
       hyprpicker
       imv
+      jq
       killall
       krabby
       lc0
