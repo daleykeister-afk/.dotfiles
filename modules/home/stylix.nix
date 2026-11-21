@@ -6,5 +6,6 @@ _: {
     hyprlock.enable = false;
     ghostty.enable = false;
     vscode.enable = false;
+    nvf.enable = false;
   };
 }

@@ -9,6 +9,8 @@
       scrollback_lines = 10000;
       enable_audio_bell = false;
       mouse_hide_wait = 60;
+      # else kitty restores a saved maximized state and covers other tiled windows
+      remember_window_size = false;
     };
     extraConfig = ''
       tab_bar_style fade
