@@ -1,11 +1,10 @@
 {
   pkgs,
   inputs,
-  lib,
   config,
   ...
 }: {
-  imports = [inputs.nvf.homeManagerModules.default];
+  imports = [inputs.nvf.homeModules.default];
 
   programs.nvf = {
     # basic config
@@ -43,9 +42,9 @@
 
       theme = {
         enable = true;
-        name = lib.mkForce "catppuccin";
+        name = "catppuccin";
         style = "mocha";
-        transparent = lib.mkForce true;
+        transparent = true;
       };
 
       # specific package configs
@@ -98,7 +97,7 @@
       statusline = {
         lualine = {
           enable = true;
-          theme = lib.mkForce "catppuccin";
+          setupOpts.options.theme = "catppuccin";
         };
       };
 
@@ -150,10 +149,6 @@
         noice.enable = true;
         colorizer.enable = true;
         illuminate.enable = true;
-        breadcrumbs = {
-          enable = false;
-          navbuddy.enable = false;
-        };
         smartcolumn = {
           enable = false;
         };

@@ -35,6 +35,9 @@
         nix flake init --template "github:658060/dev-templates#$@"
         direnv allow
       }
+      function clip () {
+        wl-copy < "$1"
+      }
       eval "$(zoxide init zsh)"
     '';
 

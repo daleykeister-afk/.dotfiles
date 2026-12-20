@@ -66,6 +66,7 @@
       handbrake
       icu
       imv
+      jq
       killall
       krabby
       lc0

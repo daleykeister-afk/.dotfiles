@@ -11,6 +11,8 @@ in {
   config = {
     stylix = {
       enable = true;
+      # stylix master still reports 26.11 while unstable is 27.05; drop once it catches up
+      enableReleaseChecks = false;
       # not needed because wallpaper is managed by swww
       # image = ../../wallpapers/hollow-knight.png;
 
