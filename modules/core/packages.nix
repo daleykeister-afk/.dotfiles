@@ -24,19 +24,6 @@
     };
   };
 
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-
-  programs.nix-ld = {
-    enable = true;
-    libraries = with pkgs; 
-    [
-      stdenv.cc.cc.lib
-    ];
-  };
-
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs;
@@ -55,9 +42,6 @@
       ])
       # fails to build 2025-11-15
       # ardour
-      android-studio
-      gradle
-      jdk17
       amdgpu_top
       brightnessctl
       ddcutil
@@ -82,14 +66,13 @@
       handbrake
       icu
       imv
-      inkscape
       killall
       krabby
       lc0
       libnotify
       libvirt
       lm_sensors
-      # lmms
+      lmms
       lxqt.lxqt-policykit
       mask
       masklint
@@ -102,8 +85,7 @@
       pavucontrol
       pciutils
       pcsx2
-      
-      # picard
+      picard
       playerctl
       prusa-slicer
       qbittorrent-enhanced
@@ -120,6 +102,7 @@
       webcord
       wget
       xrandr
+      yt-dlp
       zoxide
     ]
     ++ lib.optionals config.variables.gaming [
@@ -133,7 +116,7 @@
       osu-lazer-bin
       prismlauncher # minecraft launcher
       # # fails to build 2026-01-01
-      # retroarch-full # generic emu
+      # retroarch-free # generic emu
     ]
     ++ lib.optionals config.variables.gamedev [
       # broken 2026-01-01
@@ -148,7 +131,6 @@
       pipewire
 
       # --- DAWs ---
-      ardour
       (pkgs.symlinkJoin {
         name = "reaper-pw-jack";
         paths = [ pkgs.reaper ];
@@ -159,27 +141,19 @@
         '';
       })
 
-      # --- Standalone Guitar Processors ---
-      guitarix
-
       # --- Plugins (LV2/CLAP) ---
-      neural-amp-modeler-lv2  # NAM: loads .nam files from https://tonehunt.org
       lsp-plugins             # Includes latency meter, compressors, IR loader
       calf
       dragonfly-reverb
       gxplugins-lv2
-      kapitonov-plugins-pack  # Profile-based amp models (KPP)
       chow-centaur            # Klon Centaur emulation
       chow-phaser
 
       # --- Practice & Learning ---
-      tuxguitar
-      hydrogen
 
-      # --- Windows VST Compatibility --- Does not work due to Meson and Wine have incompatabilities 
+      # --- Windows VST Compatibility --- Does not work due to incompatabilities between Meson and Wine
       yabridge
       yabridgectl
-      wineWow64Packages.stable  # Use wineWow64Packages, as wineWowPackages is deprecated
     ]
     ++ lib.optionals config.variables.silly [
       cmatrix

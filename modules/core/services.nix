@@ -26,6 +26,7 @@
       openFirewall = true;
     };
     resolved.enable = true;
+    
     smartd = {
       enable = false;
       autodetect = true;

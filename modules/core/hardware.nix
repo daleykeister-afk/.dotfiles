@@ -3,7 +3,7 @@
   hardware = {
     sane = {
       enable = true;
-      extraBackends = [ pkgs.sane-airscan pkgs.epsonscan2 ];
+      extraBackends = [ pkgs.sane-airscan ];
       disabledDefaultBackends = [ "escl" ];
     };
     logitech.wireless.enable = false;
